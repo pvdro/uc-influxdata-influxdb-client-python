@@ -115,6 +115,7 @@ class ApiClient(object):
 
         # header parameters
         header_params = header_params or {}
+        config.update_request_header_params(resource_path, header_params)
         header_params.update(self.default_headers)
         if self.cookie:
             header_params['Cookie'] = self.cookie
@@ -154,6 +155,7 @@ class ApiClient(object):
         # body
         if body:
             body = self.sanitize_for_serialization(body)
+            body = config.update_request_body(resource_path, body)
 
         # request url
         url = self.configuration.host + resource_path

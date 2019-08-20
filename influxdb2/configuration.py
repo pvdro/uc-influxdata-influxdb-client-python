@@ -233,3 +233,20 @@ class Configuration(six.with_metaclass(TypeWithDefault, object)):
                "Version of the API: 0.1.0\n"\
                "SDK Package Version: 1.0.0".\
                format(env=sys.platform, pyversion=sys.version)
+
+    def update_request_header_params(self, path: str, params: dict):
+        """Updates header params based on custom settings.
+
+        :param path: Resource path
+        :param params: Header parameters dict to be updated.
+        """
+        pass
+
+    def update_request_body(self, path: str, body):
+        """Updates http body based on custom settings.
+
+        :param path: Resource path
+        :param body: Request body to be updated.
+        :return: Updated body
+        """
+        return body
