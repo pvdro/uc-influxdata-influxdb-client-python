@@ -28,7 +28,7 @@ class NotificationEndpointType(object):
     """
     SLACK = "slack"
     PAGERDUTY = "pagerduty"
-    WEBHOOK = "webhook"
+    HTTP = "http"
 
     """
     Attributes:
